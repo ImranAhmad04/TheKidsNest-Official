@@ -1,21 +1,25 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: 255 255 255;
-  --foreground: 26 26 26;
-  --primary: 79 70 229;
-  --secondary: 16 185 145;
-  --accent: 245 158 11;
-  --neutral: 107 114 128;
-}
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 26 26 26;
+    --primary: 79 70 229;
+    --secondary: 16 185 145;
+    --accent: 245 158 11;
+    --neutral: 107 114 128;
+  }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-body {
-  color: rgb(var(--foreground));
-  background: rgb(var(--background));
+  body {
+    color: rgb(var(--foreground));
+    background: rgb(var(--background));
+  }
 }
