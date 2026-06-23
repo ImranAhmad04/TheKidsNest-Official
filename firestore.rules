@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email == "thekidsnestbd@gmail.com" || 
+        request.auth.token.email == "admin@thekidsnest.com"
+      );
+    }
+
+    // Products Collection Rules
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders Collection Rules
+    match /orders/{orderId} {
+      // Guest orders and logged-in user orders can be placed
+      allow create: if true;
+      // Allow read if user is the buyer or if user is an admin
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.uid == request.auth.uid);
+      // Admin can update or delete orders
+      allow update, delete: if isAdmin();
+    }
+
+    // Users Collection Rules
+    match /users/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    // Reviews Collection Rules
+    match /reviews/{reviewId} {
+      // Anyone can see approved reviews
+      allow read: if resource.data.approved == true || isAdmin();
+      // Users/Guests can create reviews
+      allow create: if true;
+      // Only admins can update or delete reviews (e.g. approve them)
+      allow update, delete: if isAdmin();
+    }
+  }
+}

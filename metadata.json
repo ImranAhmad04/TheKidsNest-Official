@@ -1,0 +1,6 @@
+{
+  "name": "TheKidsNest",
+  "description": "A premium diaper-focused e-commerce store serving parents in Bangladesh with customized local shipping options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

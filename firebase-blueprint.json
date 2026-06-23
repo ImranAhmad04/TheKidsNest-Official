@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Diaper product stored in the database",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product ID"
+        },
+        "brand": {
+          "type": "string",
+          "description": "Brand of the diaper product"
+        },
+        "productName": {
+          "type": "string",
+          "description": "Full display name of the product"
+        },
+        "system": {
+          "type": "string",
+          "description": "Pants or Tape style diaper system"
+        },
+        "size": {
+          "type": "string",
+          "description": "Diaper size letter grade"
+        },
+        "weightRange": {
+          "type": "string",
+          "description": "Baby weight range"
+        },
+        "packQty": {
+          "type": "integer",
+          "description": "Quantity of diaper pieces per pack"
+        },
+        "mrp": {
+          "type": "number",
+          "description": "Maximum Retail Price in BDT"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Image asset URL link"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "description": "Certified provenance status"
+        }
+      },
+      "required": ["id", "brand", "productName", "size", "weightRange", "packQty", "mrp", "imageUrl", "verificationStatus"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "E-commerce diaper customer booking",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Unique order tracking reference key"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The ordering client name"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "description": "Target WhatsApp number used for dispatch messaging"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Alternative backup phone number"
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical destination delivery address"
+        },
+        "area": {
+          "type": "string",
+          "description": "Local neighborhood or landmark indicators"
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional parenthood client email"
+        },
+        "age": {
+          "type": "string",
+          "description": "Baby age months survey parameter"
+        },
+        "products": {
+          "type": "array",
+          "description": "Purchased cart items"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Diaper items cumulative charge"
+        },
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Flat rate shipping charge"
+        },
+        "total": {
+          "type": "number",
+          "description": "Cumulative total charge to deliver"
+        },
+        "status": {
+          "type": "string",
+          "description": "Delivery execution status pending reviews"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Order placement timestamp string"
+        }
+      },
+      "required": ["orderId", "customerName", "whatsappNumber", "address", "products", "subtotal", "deliveryCharge", "total", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Customer or store administrator profile",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the logged-in user"
+        },
+        "name": {
+          "type": "string",
+          "description": "Self-reported profile name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "description": "Privilege level mapping matching authorization constraints"
+        }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Diaper feedback review logged by storefront moms and dads",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Review author name"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star scale valuation out of 5"
+        },
+        "review": {
+          "type": "string",
+          "description": "Text descriptive review"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Whether the feedback has been certified by internal admins"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Review placement timestamp"
+        }
+      },
+      "required": ["name", "rating", "review", "approved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of available diaper configurations"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Logs of customer diaper coordinates"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Authorized client access directories"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Logs of user reviews"
+    }
+  }
+}
